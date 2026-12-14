@@ -47,6 +47,14 @@ export async function POST(request: Request) {
   const website = readField(fields, "website", 500);
   const topic = readField(fields, "topic", 2000);
   const email = readField(fields, "email", 254);
+  // Visitors with an older page open can still send a nomination.
+  const submissionType = fields.get("submission_type") ?? "nomination";
+  if (submissionType !== "self" && submissionType !== "nomination") {
+    return Response.json({ error: "Choose who you’re putting forward." }, { status: 400 });
+  }
+  if (submissionType === "self" && !email) {
+    return Response.json({ error: "Enter your email so we can get in touch." }, { status: 400 });
+  }
   const websiteUrl = website ? parseWebsite(website) : null;
 
   if (!founder || !company || !websiteUrl || !topic || email === null || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
@@ -72,12 +80,13 @@ export async function POST(request: Request) {
         blocks: [
           slackSection("New Apollo Insight founder suggestion"),
           slackSection([
+            `Submission: ${submissionType === "self" ? "Founder put themselves forward" : "Nomination"}`,
             `Founder: ${founder}`,
             `Company: ${company}`,
             `Website or profile: ${websiteUrl}`,
             ...(email ? [`Contact email: ${email}`] : []),
           ].join("\n")),
-          slackSection(`What they’d like to hear about\n${topic}`),
+          slackSection(`Story to discuss\n${topic}`),
         ],
         unfurl_links: false,
         unfurl_media: false,
