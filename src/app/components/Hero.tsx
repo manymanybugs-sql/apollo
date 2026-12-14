@@ -20,6 +20,9 @@ export default function Hero() {
 <p className="mt-10 max-w-xl text-base leading-7 text-black/65 md:text-lg md:leading-8">
 Apollo explores the ideas, decisions and stories behind exceptional founders, investors, operators and builders.
 </p>
+<a href="#suggest-a-founder" className="mt-6 inline-block rounded-full border border-black/25 px-5 py-3 text-sm font-medium hover:border-black focus-visible:outline-2 focus-visible:outline-offset-4">
+  Put yourself forward for an interview
+</a>
         </div>
 
         <div className="pt-10" />
