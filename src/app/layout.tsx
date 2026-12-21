@@ -81,6 +81,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="business-profile-verification" content="6IGSWK994Nb_y08cNrqs6XvtNOU3VTn0XCcsAWpKxFU" />
+      </head>
 <body className="flex min-h-full flex-col">
   <ApolloIntro />
   {children}
